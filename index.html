@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Fidélia — Restaurant algérien à Alger Centre</title>
+  <meta name="description" content="Le Fidélia, restaurant algérien à Alger Centre : cuisine traditionnelle et européenne, décor soigné, accueil chaleureux. Repas sur place et vente à emporter.">
+
+  <!-- Polices Google Fonts : Fraunces (titres, caractère fort) + Work Sans (texte courant) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================== EN-TÊTE / NAVIGATION ===================== -->
+  <header class="entete" id="entete">
+    <div class="conteneur entete__barre">
+      <a href="#accueil" class="entete__logo">Le Fidélia</a>
+
+      <!-- Bouton burger : visible uniquement en dessous de 800px (voir style.css) -->
+      <button class="burger" id="burger" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="nav-principale">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="nav-principale">
+        <!-- Croix de fermeture dédiée, visible uniquement dans le menu latéral mobile -->
+        <button class="nav__fermer" id="nav-fermer" aria-label="Fermer le menu de navigation">✕</button>
+        <a href="#accueil" class="nav__lien">Accueil</a>
+        <a href="#apropos" class="nav__lien">À propos</a>
+        <a href="#menu" class="nav__lien">Le menu</a>
+        <a href="#avis" class="nav__lien">Avis</a>
+        <a href="#contact" class="nav__lien">Contact</a>
+      </nav>
+
+      <!-- Calque sombre affiché derrière le menu latéral mobile ; un clic dessus referme le menu -->
+      <div class="nav__overlay" id="nav-overlay" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== SECTION HERO ===================== -->
+    <!--
+      Photo réelle de la salle utilisée en fond (assets/salle-restaurant.jpg).
+      Un dégradé sombre (.hero__voile) est posé par-dessus pour que le texte
+      blanc reste lisible quelle que soit la zone de la photo derrière lui.
+    -->
+    <section class="hero" id="accueil">
+      <div class="hero__voile" aria-hidden="true"></div>
+
+      <div class="conteneur hero__contenu anim-reveal">
+        <p class="oeil oeil--clair">Restaurant algérien · Alger Centre</p>
+        <h1 class="hero__titre">Le Fidélia</h1>
+        <p class="hero__soustitre">
+          Une table généreuse au cœur d'Alger, entre saveurs traditionnelles
+          algériennes et inspirations européennes — servie avec un sourire
+          qui a fait la réputation de la maison.
+        </p>
+        <div class="hero__actions">
+          <a href="#menu" class="bouton bouton--plein">Découvrir le menu</a>
+          <a href="tel:0770102308" class="bouton bouton--contour bouton--contour-clair">Appeler : 0770 10 23 08</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="motif-diviseur" aria-hidden="true"></div>
+
+    <!-- ===================== SECTION À PROPOS ===================== -->
+    <section class="apropos" id="apropos">
+      <div class="conteneur apropos__grille">
+
+        <!-- Photo réelle de la salle : le fichier decor-lustre.jpg doit rester
+             dans le MÊME dossier que index.html -->
+        <div class="apropos__image cadre--arc anim-reveal">
+          <img class="cadre__photo" src="decor-lustre.jpg" alt="Vue plongeante sur la salle du restaurant Le Fidélia, avec son grand lustre et ses tables dressées">
+        </div>
+
+        <div class="apropos__texte anim-reveal">
+          <p class="oeil">Notre maison</p>
+          <h2 class="titre-section">Un accueil qui se raconte</h2>
+          <p>
+            Bienvenue chez Le Fidélia, votre destination culinaire pour
+            savourer la cuisine traditionnelle algérienne dans une ambiance
+            chaleureuse et raffinée. Situé à 7 Rue de l'Emir Abdelkrim El
+            Khettabi, Alger Centre. Notre restaurant vous propose des plats
+            authentiques préparés avec des ingrédients frais et locaux.
+            Tajines, couscous, grillades et pâtisseries maison vous attendent
+            pour une expérience unique. Parfait pour les repas en famille,
+            les dîners romantiques ou les événements privés.
+          </p>
+          <ul class="etiquettes" aria-label="Points forts du restaurant">
+            <li>Décor soigné</li>
+            <li>Accueil chaleureux</li>
+            <li>Assiettes généreuses</li>
+          </ul>
+          <p class="apropos__services">
+            <strong>Sur place</strong> ou <strong>à emporter</strong> —
+            comme il vous convient.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION MENU ===================== -->
+    <section class="menu" id="menu">
+      <div class="conteneur">
+        <p class="oeil oeil--centre">La carte</p>
+        <h2 class="titre-section titre-section--centre">Une cuisine à découvrir, plat après plat</h2>
+        <p class="menu__intro">
+          La carte complète du Fidélia : entrées, grillades, plats
+          traditionnels algériens, menu enfant et desserts.
+        </p>
+
+        <!-- Catégorie : Entrées -->
+        <div class="menu__groupe">
+          <div class="menu__groupe-entete">
+            <p class="menu__groupe-titre">Entrées</p>
+            <p class="menu__groupe-tagline">Avant que les mots ne s'effacent, laissez parler les saveurs.</p>
+          </div>
+          <div class="menu__grille">
+
+            <article class="carte-plat anim-reveal">
+              <h3>Bourek duo</h3>
+              <p><strong>400 DA</strong> — Feuille de brick croustillante, garnie de viande, pommes de terre ou fromage.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>H'miss</h3>
+              <p><strong>500 DA</strong> — Salade tiède de poivrons et tomates grillés, relevée à l'ail et à l'huile d'olive.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Salade algérienne</h3>
+              <p><strong>550 DA</strong> — Mélange frais de tomates, concombres, oignons et herbes, à l'huile d'olive et au citron.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Salade composée</h3>
+              <p><strong>650 DA</strong> — Assortiment de salades froides : betteraves, carottes, pommes de terre, thon et œufs durs.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Salade César</h3>
+              <p><strong>950 DA</strong> — Laitue romaine, croûtons, parmesan et sauce César maison.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>H'rira</h3>
+              <p><strong>650 DA</strong> — Soupe maghrébine traditionnelle à la viande, pois chiches, lentilles, tomates et épices — très prisée pendant le Ramadan.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Chorba frik</h3>
+              <p><strong>800 DA</strong> — Blé vert, viande (agneau ou poulet), légumes et épices — réconfortante par temps froid.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Gratin de poulet</h3>
+              <p><strong>1 000 DA</strong> — Poulet effiloché, béchamel et fromage fondu, gratiné et doré au four.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Omelette au fromage</h3>
+              <p><strong>1 000 DA</strong> — Œufs battus et fromage fondu, cuits jusqu'à devenir moelleux et dorés.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Omelette aux champignons</h3>
+              <p><strong>1 000 DA</strong> — Œufs et champignons sautés, cuits jusqu'à devenir tendres et juteux.</p>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Catégorie : Nos plats -->
+        <div class="menu__groupe">
+          <div class="menu__groupe-entete">
+            <p class="menu__groupe-titre">Nos plats</p>
+            <p class="menu__groupe-tagline">Dans l'ombre de nos marmites qui mijotent.</p>
+          </div>
+          <div class="menu__grille">
+
+            <article class="carte-plat anim-reveal">
+              <h3>Cuisse de poulet grillée</h3>
+              <p><strong>1 400 DA</strong> — Cuisse de poulet marinée puis grillée.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Escalope grillée</h3>
+              <p><strong>1 500 DA</strong> — Escalope de poulet ou de veau, grillée simplement.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Escalope crème de champignons</h3>
+              <p><strong>1 700 DA</strong> — Escalope nappée d'une sauce crémeuse aux champignons.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Médaillons d'agneau grillés</h3>
+              <p><strong>1 900 DA</strong> — Médaillons d'agneau tendres, grillés à la demande.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Côtelettes d'agneau</h3>
+              <p><strong>1 900 DA</strong> — Côtelettes d'agneau grillées, servies avec leur jus.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Entrecôte grillée</h3>
+              <p><strong>2 200 DA</strong> — Entrecôte de bœuf grillée, accompagnée au choix.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Rôti de veau</h3>
+              <p><strong>2 500 DA</strong> — Rôti de veau cuit lentement pour une viande fondante.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Filet sauce champignons</h3>
+              <p><strong>2 800 DA</strong> — Filet de bœuf nappé d'une sauce aux champignons.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Méchoui</h3>
+              <p><strong>3 500 DA</strong> — Agneau rôti lentement, plat traditionnel nord-africain, tendre et juteux, réservé aux grandes occasions.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Poisson du jour</h3>
+              <p><strong>Selon arrivage</strong> — Poisson frais sélectionné selon l'arrivage du jour.</p>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Catégorie : Plats traditionnels -->
+        <div class="menu__groupe">
+          <div class="menu__groupe-entete">
+            <p class="menu__groupe-titre">Plats traditionnels</p>
+            <p class="menu__groupe-tagline">Des plats que le temps n'a jamais osé effacer.</p>
+          </div>
+          <div class="menu__grille">
+
+            <article class="carte-plat anim-reveal">
+              <h3>Rechta</h3>
+              <p><strong>1 600 – 2 200 DA</strong> — Fines nouilles faites maison, servies avec une sauce épicée au poulet, veau, agneau ou légumes.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Couscous</h3>
+              <p><strong>1 600 – 2 200 DA</strong> — Semoule de blé accompagnée d'un mijoté de poulet, veau et agneau, aux légumes et épices.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Chekhchoukha</h3>
+              <p><strong>1 600 – 2 200 DA</strong> — Morceaux de pain fin déchirés, mêlés à un mijoté épicé de viande et légumes.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Trida</h3>
+              <p><strong>1 600 – 2 200 DA</strong> — Feuilles de pâte fine faites maison, servies avec un mijoté épicé, pois chiches et sauce tomate.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Tajine de poulet aux olives</h3>
+              <p><strong>1 600 DA</strong> — Poulet mijoté aux olives vertes, citron confit et épices.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Mtewem</h3>
+              <p><strong>1 800 DA</strong> — Viande (poulet ou agneau) mijotée à l'ail, à l'oignon et aux épices, servie avec riz ou pain.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Tajine kefta</h3>
+              <p><strong>1 800 DA</strong> — Boulettes de viande épicées mijotées dans une sauce tomate, souvent nappées d'œufs pochés.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Tajine d'agneau aux fruits</h3>
+              <p><strong>2 500 DA</strong> — Agneau mijoté avec des fruits doux comme abricots ou pruneaux, aux épices aromatiques.</p>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Catégorie : Menu enfant -->
+        <div class="menu__groupe">
+          <div class="menu__groupe-entete">
+            <p class="menu__groupe-titre">Menu enfant</p>
+          </div>
+          <div class="menu__grille">
+
+            <article class="carte-plat anim-reveal">
+              <h3>Burger poulet</h3>
+              <p><strong>1 000 DA</strong> — Poulet pané, salade, tomate et fromage.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Escalope de poulet panée</h3>
+              <p><strong>1 000 DA</strong> — Escalope de poulet panée, sauce tomate et frites.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Burger bœuf</h3>
+              <p><strong>1 000 DA</strong> — Steak de bœuf, salade, tomate et fromage.</p>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Catégorie : Desserts -->
+        <div class="menu__groupe">
+          <div class="menu__groupe-entete">
+            <p class="menu__groupe-titre">Desserts</p>
+            <p class="menu__groupe-tagline">Parce qu'un bon repas se termine toujours sur une note sucrée.</p>
+          </div>
+          <div class="menu__grille">
+
+            <article class="carte-plat anim-reveal">
+              <h3>Glace artisanale</h3>
+              <p><strong>300 DA</strong> — Sélection de glaces artisanales du moment.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Mousse au chocolat</h3>
+              <p><strong>500 DA</strong> — Mousse onctueuse au chocolat noir.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Tiramisu</h3>
+              <p><strong>500 DA</strong> — Le classique italien, mascarpone et café.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Fondant au chocolat</h3>
+              <p><strong>550 DA</strong> — Cœur coulant au chocolat, servi avec une boule de glace.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Flan caramel</h3>
+              <p><strong>550 DA</strong> — Flan maison nappé de caramel.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Crème brûlée</h3>
+              <p><strong>600 DA</strong> — Crème vanillée et croûte de sucre caramélisée.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Cheesecake du jour</h3>
+              <p><strong>600 DA</strong> — Cheesecake selon l'inspiration du jour.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Salade de fruits</h3>
+              <p><strong>Selon saison</strong> — Fruits frais de saison.</p>
+            </article>
+
+            <article class="carte-plat anim-reveal">
+              <h3>Assiette de fruits</h3>
+              <p><strong>Selon saison</strong> — Fruits frais de saison, à partager.</p>
+            </article>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="motif-diviseur motif-diviseur--inverse" aria-hidden="true"></div>
+
+    <!-- ===================== SECTION AVIS (points forts en avis clients) ===================== -->
+    <section class="avis" id="avis">
+      <div class="conteneur">
+        <p class="oeil oeil--centre">Avis Google</p>
+        <h2 class="titre-section titre-section--centre">Ce que disent nos clients</h2>
+
+        <!-- Badge de note globale Google -->
+        <div class="avis__note" role="img" aria-label="Note Google : 4,3 sur 5, basée sur 751 avis">
+          <span class="avis__note-chiffre">4,3&nbsp;/&nbsp;5</span>
+          <span class="avis__note-etoiles" aria-hidden="true">★★★★☆</span>
+          <span class="avis__note-total">751 avis Google</span>
+        </div>
+
+        <div class="avis__grille">
+          <blockquote class="carte-avis anim-reveal">
+            <p class="carte-avis__etoiles" aria-hidden="true">★★★★★</p>
+            <p>« En famille, nous avons trouvé cette perle de mini musée très
+            sympa. La déco nous a fait vivre une belle histoire. Une bonne
+            cuisine maison de nos mamans et nos grandes mamans. »</p>
+            <footer>— Samir Brahimi</footer>
+          </blockquote>
+
+          <blockquote class="carte-avis anim-reveal">
+            <p class="carte-avis__etoiles" aria-hidden="true">★★★★★</p>
+            <p>« La nourriture est excellente et le personnel est de qualité,
+            une mention spéciale à Zitouna et Chérif pour le service. Un
+            grand merci à Madame Nedjma et sa famille pour ce merveilleux
+            accueil. »</p>
+            <footer>— Djalil Litim</footer>
+          </blockquote>
+
+          <blockquote class="carte-avis anim-reveal">
+            <p class="carte-avis__etoiles" aria-hidden="true">★★★★★</p>
+            <p>« Nous avons tous été fan de l'ambiance, avec un groupe de
+            musique talentueux qui a même fait danser les clients
+            spontanément ! Le décor est chaleureux et choisi avec beaucoup de
+            goût. »</p>
+            <footer>— À vos vers</footer>
+          </blockquote>
+
+          <blockquote class="carte-avis anim-reveal">
+            <p class="carte-avis__etoiles" aria-hidden="true">★★★★★</p>
+            <p>« Une merveilleuse découverte ! Si vous cherchez une cuisine
+            authentique, généreuse et faite maison, vous êtes au bon endroit.
+            L'accueil est d'une gentillesse rare. »</p>
+            <footer>— Thanina K.</footer>
+          </blockquote>
+
+          <blockquote class="carte-avis anim-reveal">
+            <p class="carte-avis__etoiles" aria-hidden="true">★★★★★</p>
+            <p>« Este restaurante fue mi primera impresión de Argelia y me
+            dejó encantada. Es como entrar a un mini museo rico de cultura y
+            gastronomía. ¡Muchas gracias a todo el equipo! »</p>
+            <footer>— Sandra Montero</footer>
+          </blockquote>
+
+          <blockquote class="carte-avis anim-reveal">
+            <p class="carte-avis__etoiles" aria-hidden="true">★★★★★</p>
+            <p>« Excellent moment dans ce restaurant idéalement situé. La
+            Rechta était absolument délicieuse et très généreuse. Le service
+            était impeccable. »</p>
+            <footer>— Zazar Malik</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PIED DE PAGE / CONTACT ===================== -->
+  <footer class="pied" id="contact">
+    <div class="conteneur pied__grille">
+
+      <div class="pied__bloc">
+        <p class="pied__logo">Le Fidélia</p>
+        <p>Restaurant algérien — cuisine traditionnelle et européenne.</p>
+        <p class="pied__note">Sur place · Vente à emporter</p>
+        <p>
+          <a href="https://www.instagram.com/lefidelia.bylaurel/?hl=fr" target="_blank" rel="noopener noreferrer" class="pied__lien">
+            Suivez-nous sur Instagram
+          </a>
+        </p>
+      </div>
+
+      <div class="pied__bloc">
+        <h3>Nous trouver</h3>
+        <address>
+          7 Rue de l'Émir Abdelkrim El Khettabi<br>
+          Alger Centre, 16000
+        </address>
+        <p><a href="tel:0770102308" class="pied__lien">0770 10 23 08</a></p>
+        <ul class="pied__horaires">
+          <li><span>Mardi – Jeudi</span><span>12:30 – 23:00</span></li>
+          <li><span>Vendredi</span><span>15:00 – 00:00</span></li>
+          <li><span>Samedi – Lundi</span><span>12:30 – 23:00</span></li>
+        </ul>
+      </div>
+
+      <div class="pied__bloc">
+        <h3>Itinéraire</h3>
+        <!-- Carte Google Maps intégrée, centrée sur l'adresse du restaurant -->
+        <iframe
+          class="pied__carte"
+          src="https://maps.google.com/maps?q=7%20Rue%20de%20l%27%C3%89mir%20Abdelkrim%20El%20Khettabi%2C%20Alger%20Centre%2016000&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          title="Carte Google Maps — Le Fidélia, 7 Rue de l'Émir Abdelkrim El Khettabi, Alger Centre"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+        <a
+          href="https://www.google.com/maps/dir/?api=1&destination=7+Rue+de+l%27%C3%89mir+Abdelkrim+El+Khettabi,+Alger+Centre+16000"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pied__itineraire">
+          Obtenir l'itinéraire
+        </a>
+      </div>
+
+    </div>
+
+    <div class="conteneur pied__bas">
+      <p>© 2026 Le Fidélia — Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

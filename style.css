@@ -1,0 +1,922 @@
+/* ==========================================================================
+   LE FIDÉLIA — Feuille de style
+   Organisation du fichier :
+   1. Variables (tokens de design : couleurs, typo, espacements)
+   2. Réinitialisation de base
+   3. Éléments réutilisables (boutons, conteneur, titres, cadres photo)
+   4. En-tête / navigation
+   5. Section Hero
+   6. Section À propos
+   7. Section Avis
+   8. Section Menu
+   9. Pied de page
+   10. Animations et media queries (responsive)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VARIABLES — c'est ici que se joue toute l'identité visuelle du site.
+   Palette inspirée des zelliges (carreaux de faïence) que l'on retrouve dans
+   la décoration algéroise traditionnelle : vert émeraude profond, safran doré
+   et une pointe de terracotta, sur un fond ivoire chaud plutôt que blanc pur.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Couleurs de fond */
+  --couleur-fond: #FAF6EF;         /* ivoire chaud : fond général du site */
+  --couleur-fond-alt: #F1EADD;     /* ivoire plus soutenu : sections alternées */
+
+  /* Couleurs de texte */
+  --couleur-encre: #2A2420;        /* noir chaud, plus doux qu'un noir pur */
+  --couleur-encre-douce: #5C5248;  /* gris chaud pour texte secondaire */
+
+  /* Couleur principale : vert émeraude/pétrole (rappel des zelliges) */
+  --couleur-primaire: #1E4D45;
+  --couleur-primaire-fonce: #12332D;
+
+  /* Couleur d'accent : safran doré (chaleur, épices) */
+  --couleur-accent: #C9932F;
+  --couleur-accent-clair: #E7C878;
+
+  /* Couleur secondaire, utilisée avec parcimonie : terracotta */
+  --couleur-brique: #A8461D;
+
+  /* Lignes et bordures discrètes */
+  --couleur-ligne: #DDD0BA;
+
+  /* Typographie */
+  --police-titres: "Fraunces", Georgia, serif;
+  --police-texte: "Work Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Rayons et ombres */
+  --rayon: 10px;
+  --ombre: 0 12px 30px rgba(18, 51, 45, 0.12);
+
+  /* Largeur maximale du contenu */
+  --largeur-max: 1180px;
+}
+
+/* --------------------------------------------------------------------------
+   2. RÉINITIALISATION DE BASE
+   -------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Décalage pour que les ancres ne passent pas sous l'en-tête fixe */
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: var(--police-texte);
+  color: var(--couleur-encre);
+  background: var(--couleur-fond);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  /* Sécurité : évite une barre de défilement horizontale si un élément
+     (comme le cadre photo élargi de la section À propos) déborde légèrement
+     sur de très grands écrans */
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Respecte les préférences d'accessibilité : coupe les animations si demandé */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Focus clavier toujours visible (accessibilité) */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--couleur-accent);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   3. ÉLÉMENTS RÉUTILISABLES
+   -------------------------------------------------------------------------- */
+.conteneur {
+  max-width: var(--largeur-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.oeil {
+  /* "Eyebrow" : petit texte au-dessus des titres de section */
+  font-family: var(--police-texte);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--couleur-brique);
+  margin-bottom: 10px;
+}
+
+.oeil--centre {
+  text-align: center;
+}
+
+.titre-section {
+  font-family: var(--police-titres);
+  font-weight: 600;
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  color: var(--couleur-primaire-fonce);
+  margin-bottom: 20px;
+  max-width: 20ch;
+}
+
+.titre-section--centre {
+  text-align: center;
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bouton {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bouton--plein {
+  background: var(--couleur-primaire);
+  color: var(--couleur-fond);
+}
+
+.bouton--plein:hover {
+  background: var(--couleur-primaire-fonce);
+  transform: translateY(-2px);
+  box-shadow: var(--ombre);
+}
+
+.bouton--contour {
+  border: 2px solid var(--couleur-primaire);
+  color: var(--couleur-primaire-fonce);
+}
+
+.bouton--contour:hover {
+  background: var(--couleur-primaire);
+  color: var(--couleur-fond);
+}
+
+/*
+  CADRE EN ARC — élément signature du site.
+  Cette forme (rectangle dont le haut est arrondi en demi-ellipse) évoque les
+  arcs outrepassés que l'on retrouve dans l'architecture mauresque, très
+  présente dans le décor des restaurants algérois traditionnels. On la
+  retrouve sur toutes les photos "principales" du site pour créer une
+  signature visuelle reconnaissable, sans utiliser d'image réelle.
+*/
+.cadre--arc {
+  background: var(--couleur-fond-alt);
+  border: 2px solid var(--couleur-primaire);
+  border-radius: 50% 50% var(--rayon) var(--rayon) / 22% 22% var(--rayon) var(--rayon);
+  /* Hauteur qui s'adapte à la largeur de l'écran, entre 380px et 460px,
+     pour que la photo (lustre + tables) reste bien mise en valeur sans
+     être ni tassée sur petit écran, ni disproportionnée sur grand écran */
+  height: clamp(380px, 42vw, 460px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+/*
+  Photo réelle placée à l'intérieur d'un .cadre--arc : elle remplit tout le
+  cadre (position absolue en pleine taille) sans se déformer grâce à
+  object-fit: cover. Le border-radius du cadre parent la découpe déjà en
+  arc grâce à overflow: hidden sur .cadre--arc.
+*/
+.cadre__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.cadre__etiquette {
+  font-family: var(--police-texte);
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--couleur-encre-douce);
+  background: var(--couleur-fond);
+  border: 1px dashed var(--couleur-ligne);
+  border-radius: 6px;
+  padding: 8px 14px;
+  line-height: 1.4;
+}
+
+/*
+  MOTIF DIVISEUR — bandeau décoratif entre les sections, formé de petits
+  losanges répétés (inspiration zellige), en écho au cadre en arc ci-dessus.
+*/
+.motif-diviseur {
+  height: 34px;
+  background-color: var(--couleur-fond-alt);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--couleur-accent) 0 12px,
+    transparent 12px 24px
+  );
+  background-size: 34px 34px;
+  opacity: 0.5;
+}
+
+.motif-diviseur--inverse {
+  background-color: var(--couleur-fond);
+}
+
+.etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.etiquettes li {
+  border: 1px solid var(--couleur-primaire);
+  color: var(--couleur-primaire-fonce);
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: 999px;
+}
+
+/* --------------------------------------------------------------------------
+   4. EN-TÊTE / NAVIGATION
+   -------------------------------------------------------------------------- */
+.entete {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  /* Fond légèrement plus opaque qu'avant : on compense ici l'abandon du
+     backdrop-filter (voir explication ci-dessous) par un fond un peu moins
+     transparent, pour garder un effet "vitré" proche de l'original. */
+  background: rgba(250, 246, 239, 0.97);
+  /*
+    ATTENTION : ne pas remettre "backdrop-filter" (ni "filter" ni
+    "transform") sur .entete. Cette propriété crée un nouveau "containing
+    block" pour tout descendant en position:fixed — notre menu latéral
+    mobile (qui est fixed et enfant du header) se retrouverait alors coincé
+    dans la hauteur de l'en-tête (78px) au lieu de couvrir tout l'écran.
+  */
+  border-bottom: 1px solid var(--couleur-ligne);
+}
+
+.entete__barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 78px;
+}
+
+.entete__logo {
+  font-family: var(--police-titres);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--couleur-primaire-fonce);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Cachée par défaut : la croix n'a de sens que dans le menu latéral mobile */
+.nav__fermer {
+  display: none;
+}
+
+.nav__lien {
+  font-weight: 500;
+  font-size: 0.98rem;
+  color: var(--couleur-encre);
+  position: relative;
+  padding: 4px 0;
+}
+
+.nav__lien::after {
+  /* Petit trait doré qui apparaît au survol, sous le lien */
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: var(--couleur-accent);
+  transition: width 0.2s ease;
+}
+
+.nav__lien:hover::after {
+  width: 100%;
+}
+
+/* Bouton burger : caché par défaut, affiché seulement sur mobile (voir media query) */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.burger span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--couleur-primaire-fonce);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Quand le menu mobile est ouvert, la classe .burger--ouvert transforme
+   les 3 barres en croix (voir script.js) */
+.burger--ouvert span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.burger--ouvert span:nth-child(2) {
+  opacity: 0;
+}
+.burger--ouvert span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* --------------------------------------------------------------------------
+   5. SECTION HERO
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  padding: 150px 0 90px;
+  overflow: hidden;
+
+  /* Photo réelle de la salle du restaurant. Le fichier salle-restaurant.jpg
+     doit rester dans le MÊME dossier que index.html et style.css. */
+  background-image: url("salle-restaurant.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero__voile {
+  /* Voile sombre + teinte de la couleur primaire, pour que le texte blanc
+     reste lisible sur la photo tout en gardant l'identité de couleur du site */
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 51, 45, 0.78) 0%,
+    rgba(18, 51, 45, 0.55) 55%,
+    rgba(18, 51, 45, 0.85) 100%
+  );
+  pointer-events: none;
+}
+
+.hero__contenu {
+  position: relative;
+  max-width: 62ch;
+}
+
+.oeil--clair {
+  color: var(--couleur-accent-clair);
+}
+
+.hero__titre {
+  font-family: var(--police-titres);
+  font-weight: 700;
+  font-size: clamp(2.8rem, 6vw, 4.6rem);
+  color: var(--couleur-fond);
+  line-height: 1;
+  margin-bottom: 22px;
+}
+
+.hero__soustitre {
+  font-size: 1.15rem;
+  color: var(--couleur-fond-alt);
+  max-width: 46ch;
+  margin-bottom: 34px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.bouton--contour-clair {
+  border-color: var(--couleur-fond);
+  color: var(--couleur-fond);
+}
+
+.bouton--contour-clair:hover {
+  background: var(--couleur-fond);
+  color: var(--couleur-primaire-fonce);
+}
+
+/* --------------------------------------------------------------------------
+   6. SECTION À PROPOS
+   -------------------------------------------------------------------------- */
+.apropos {
+  padding: 90px 0;
+}
+
+.apropos__grille {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/*
+  Sur les écrans assez larges, on étire le cadre photo vers la gauche
+  (au-delà de sa colonne de grille) pour mieux occuper l'espace disponible,
+  sans toucher au texte à droite : seule la marge gauche est négative, la
+  bordure droite du cadre (donc sa position par rapport au texte) ne bouge pas.
+*/
+@media (min-width: 1001px) {
+  .apropos__image {
+    margin-left: -110px;
+    width: calc(100% + 110px);
+  }
+}
+
+.apropos__texte p {
+  color: var(--couleur-encre-douce);
+  margin-bottom: 6px;
+}
+
+.apropos__services {
+  color: var(--couleur-encre) !important;
+  margin-top: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   7. SECTION AVIS
+   -------------------------------------------------------------------------- */
+.avis {
+  padding: 90px 0;
+  background: var(--couleur-primaire-fonce);
+  color: var(--couleur-fond);
+}
+
+.avis .titre-section {
+  color: var(--couleur-fond);
+}
+
+.avis .oeil {
+  color: var(--couleur-accent-clair);
+}
+
+/*
+  Badge de note globale : reprend le style d'un badge Google (chiffre,
+  étoiles, nombre total d'avis), centré au-dessus de la grille de cartes.
+*/
+.avis__note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 auto 10px;
+  padding: 14px 26px;
+  width: fit-content;
+  background: rgba(250, 246, 239, 0.08);
+  border: 1px solid rgba(250, 246, 239, 0.2);
+  border-radius: 999px;
+}
+
+.avis__note-chiffre {
+  font-family: var(--police-titres);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--couleur-fond);
+}
+
+.avis__note-etoiles {
+  color: var(--couleur-accent-clair);
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+}
+
+.avis__note-total {
+  font-size: 0.9rem;
+  color: var(--couleur-fond-alt);
+  opacity: 0.85;
+}
+
+.avis__grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  margin-top: 40px;
+}
+
+.carte-avis {
+  background: rgba(250, 246, 239, 0.06);
+  border: 1px solid rgba(250, 246, 239, 0.18);
+  border-radius: var(--rayon);
+  padding: 30px;
+}
+
+.carte-avis__etoiles {
+  color: var(--couleur-accent-clair);
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  margin-bottom: 12px !important;
+}
+
+.carte-avis p {
+  font-family: var(--police-titres);
+  font-size: 1.08rem;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+
+.carte-avis footer {
+  font-size: 0.85rem;
+  color: var(--couleur-accent-clair);
+}
+
+/* --------------------------------------------------------------------------
+   8. SECTION MENU
+   -------------------------------------------------------------------------- */
+.menu {
+  padding: 90px 0;
+}
+
+.menu__intro {
+  text-align: center;
+  max-width: 60ch;
+  margin: 0 auto 50px;
+  color: var(--couleur-encre-douce);
+}
+
+/*
+  Un "groupe" = une catégorie de la carte (Entrées, Nos plats, Plats
+  traditionnels, Menu enfant, Desserts). Chaque groupe a son propre titre
+  et sa propre grille de plats en dessous.
+*/
+.menu__groupe {
+  margin-bottom: 60px;
+}
+
+.menu__groupe-entete {
+  border-bottom: 2px solid var(--couleur-accent);
+  padding-bottom: 14px;
+  margin-bottom: 30px;
+}
+
+.menu__groupe-titre {
+  font-family: var(--police-titres);
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--couleur-primaire-fonce);
+}
+
+.menu__groupe-tagline {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--couleur-encre-douce);
+  margin-top: 4px;
+}
+
+.menu__grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.carte-plat {
+  background: var(--couleur-fond-alt);
+  border-radius: var(--rayon);
+  border-left: 4px solid var(--couleur-accent);
+  padding: 24px 26px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.carte-plat:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ombre);
+}
+
+.carte-plat h3 {
+  font-family: var(--police-titres);
+  font-size: 1.25rem;
+  color: var(--couleur-primaire-fonce);
+  margin-bottom: 10px;
+}
+
+.carte-plat p {
+  color: var(--couleur-encre-douce);
+  font-size: 0.95rem;
+}
+
+.carte-plat--info {
+  background: var(--couleur-primaire);
+  color: var(--couleur-fond);
+  border-left: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.carte-plat--info h3 {
+  color: var(--couleur-fond);
+}
+
+.carte-plat--info p {
+  color: var(--couleur-accent-clair);
+}
+
+.carte-plat__prix {
+  font-family: var(--police-titres);
+  font-size: 1.6rem !important;
+  font-weight: 600;
+  margin: 6px 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. PIED DE PAGE
+   -------------------------------------------------------------------------- */
+.pied {
+  background: var(--couleur-primaire-fonce);
+  color: var(--couleur-fond-alt);
+  border-top: 1px solid rgba(250, 246, 239, 0.12);
+  padding: 80px 0 30px;
+}
+
+.pied__grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 50px;
+  margin-bottom: 50px;
+}
+
+.pied__logo {
+  font-family: var(--police-titres);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--couleur-accent-clair);
+  margin-bottom: 12px;
+}
+
+.pied__bloc h3 {
+  font-family: var(--police-titres);
+  font-size: 1.05rem;
+  color: var(--couleur-accent-clair);
+  margin-bottom: 14px;
+}
+
+.pied__bloc p,
+.pied__bloc address {
+  font-style: normal;
+  color: var(--couleur-fond-alt);
+  opacity: 0.85;
+  margin-bottom: 10px;
+}
+
+.pied__lien:hover {
+  color: var(--couleur-accent-clair);
+}
+
+.pied__horaires {
+  margin-top: 6px;
+  border-top: 1px solid rgba(250, 246, 239, 0.15);
+  padding-top: 12px;
+}
+
+.pied__horaires li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: var(--couleur-fond-alt);
+  opacity: 0.8;
+  padding: 3px 0;
+}
+
+.pied__carte {
+  width: 100%;
+  height: 190px;
+  border: none;
+  border-radius: var(--rayon);
+  overflow: hidden;
+  display: block;
+  /* Léger filtre pour que la carte (fond clair par défaut) s'intègre mieux
+     au fond vert foncé du footer, sans dénaturer sa lisibilité */
+  filter: grayscale(15%) contrast(0.95);
+}
+
+.pied__itineraire {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 22px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--couleur-primaire-fonce);
+  background: var(--couleur-accent-clair);
+  border-radius: 999px;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.pied__itineraire:hover {
+  background: var(--couleur-fond);
+  transform: translateY(-2px);
+}
+
+.pied__bas {
+  border-top: 1px solid rgba(250, 246, 239, 0.15);
+  padding-top: 24px;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+/* --------------------------------------------------------------------------
+   10. ANIMATIONS (apparition au défilement, pilotée par script.js)
+   -------------------------------------------------------------------------- */
+.anim-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.anim-reveal.anim-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE — approche mobile-first en cascade inversée :
+   on part du design desktop ci-dessus et on adapte à partir de 1000px puis 640px.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1000px) {
+  .apropos__grille {
+    grid-template-columns: 1fr;
+  }
+
+  .apropos__image {
+    order: -1; /* l'image passe au-dessus du texte sur tablette/mobile */
+  }
+
+  .avis__grille {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .menu__grille {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pied__grille {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  /*
+    Le menu horizontal devient un menu latéral ("off-canvas") qui glisse
+    depuis le bord droit de l'écran, sur toute la hauteur de la fenêtre
+    (height: 100vh). Il reste caché par défaut grâce à translateX(100%)
+    (déplacé de 100% de sa propre largeur vers la droite, donc hors de
+    l'écran) et vient se placer à sa position normale (translateX(0))
+    quand la classe .nav--ouvert est ajoutée par script.js.
+  */
+  .nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 80%;
+    max-width: 320px;
+    background: var(--couleur-fond);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 24px 28px;
+    box-shadow: -10px 0 30px rgba(18, 51, 45, 0.18);
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+    overflow-y: auto;
+    z-index: 1000;
+  }
+
+  .nav--ouvert {
+    transform: translateX(0);
+  }
+
+  /* Croix de fermeture : alignée en haut à droite du panneau */
+  .nav__fermer {
+    display: block;
+    align-self: flex-end;
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--couleur-primaire-fonce);
+    cursor: pointer;
+    padding: 6px;
+    margin-bottom: 20px;
+  }
+
+  .nav__fermer:hover {
+    color: var(--couleur-brique);
+  }
+
+  .nav__lien {
+    width: 100%;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--couleur-ligne);
+  }
+
+  /*
+    Calque sombre derrière le menu latéral, sur toute la hauteur de l'écran :
+    invisible et non cliquable par défaut (opacity 0 + pointer-events none),
+    il devient visible et cliquable dès que script.js ajoute
+    .nav__overlay--visible à l'ouverture du menu. Un clic dessus referme le
+    menu (voir script.js).
+  */
+  .nav__overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(18, 51, 45, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    z-index: 999;
+  }
+
+  .nav__overlay--visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .burger {
+    display: flex;
+  }
+}
+
+/* Sur les très petits écrans, le menu latéral prend toute la largeur */
+@media (max-width: 380px) {
+  .nav {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 120px 0 60px;
+  }
+
+  .avis__grille,
+  .menu__grille {
+    grid-template-columns: 1fr;
+  }
+
+  .pied__grille {
+    grid-template-columns: 1fr;
+  }
+
+  .cadre--arc {
+    height: 260px;
+  }
+}
